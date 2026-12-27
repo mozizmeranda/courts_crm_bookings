@@ -102,10 +102,9 @@ async def admin_confirm(call: CallbackQuery, bot: Bot):
         )
 
         try:
-
             await bot.send_message(
                 chat_id=tg_id,
-                text=f"{text}\n\n{t('payment_confirmed', lang)}\n{t('wait_us', lang)}\n{get_yandex_maps_loc(lang, location)}",
+                text=f"{text}\n\n{t('payment_confirmed', lang)}\n{t('wait_us', lang)}\n{get_yandex_maps_loc(lang, location)}\n{code_lock(lang, location)}",
                 reply_markup=keyboard,
                 link_preview_options={"is_disabled": True}
             )
@@ -128,6 +127,7 @@ async def admin_confirm(call: CallbackQuery, bot: Bot):
     except Exception as e:
         logger.exception("Error in admin_confirm: %s", e)
         await call.answer(f"Ошибка при подтверждении: {e}", show_alert=True)
+        
 
 @router.callback_query(F.data.startswith("adm_no_"))
 async def admin_reject(call: CallbackQuery, bot: Bot):
